@@ -1,9 +1,18 @@
-import React from 'react'
+"use client";
 
-const Home = () => {
+import { useUser, SignInButton, SignOutButton } from "@clerk/nextjs";
+
+const HomePage = () => {
+  const { isSignedIn } = useUser();
+
   return (
-    <div>Home</div>
-  )
-}
+    <div>
+      HomePage
 
-export default Home
+      {!isSignedIn && <SignInButton />}
+      {isSignedIn && <SignOutButton />}
+    </div>
+  );
+};
+
+export default HomePage;
